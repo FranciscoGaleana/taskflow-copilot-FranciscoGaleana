@@ -73,7 +73,7 @@ index 4fada03..5d787a7 100644
       * solo camino para "cambiar de estado", que además hereda la traducción a 422.
 diff --git a/src/test/java/com/taskflow/slice/ReasignarTareaControllerTest.java b/src/test/java/com/taskflow/slice/ReasignarTareaControllerTest.java
 new file mode 100644
-index 0000000..e3cf588
+index 0000000..c9752f5
 --- /dev/null
 +++ b/src/test/java/com/taskflow/slice/ReasignarTareaControllerTest.java
 @@ -0,0 +1,103 @@
@@ -126,7 +126,7 @@ index 0000000..e3cf588
 +
 +    @Test
 +    void patchAssignee_tareaExistente_devuelve200ConResponsable() throws Exception {
-+        when(taskService.buscarPorId(4L)).thenReturn(Optional.of(tarea(TaskStatus.TODO, null)));
++        when(taskService.buscarPorId(4L)).thenReturn(Optional.of(tarea(TaskStatus.DONE, 1L)));
 +        when(taskService.reasignar(any(Task.class), eq(2L))).thenReturn(tarea(TaskStatus.TODO, 2L));
 +
 +        mockMvc.perform(patch("/tasks/4/assignee")

@@ -47,7 +47,7 @@ class ReasignarTareaControllerTest {
 
     @Test
     void patchAssignee_tareaExistente_devuelve200ConResponsable() throws Exception {
-        when(taskService.buscarPorId(4L)).thenReturn(Optional.of(tarea(TaskStatus.TODO, null)));
+        when(taskService.buscarPorId(4L)).thenReturn(Optional.of(tarea(TaskStatus.DONE, 1L)));
         when(taskService.reasignar(any(Task.class), eq(2L))).thenReturn(tarea(TaskStatus.TODO, 2L));
 
         mockMvc.perform(patch("/tasks/4/assignee")
